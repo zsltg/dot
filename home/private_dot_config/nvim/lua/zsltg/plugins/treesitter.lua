@@ -8,37 +8,9 @@ return {
 		build = ":TSUpdate",
 		config = function()
 			local treesitter = require("nvim-treesitter")
-			-- Parsers to always install. The function does nothing for installed parsers.
-			treesitter.install({
-				"astro",
-				"bash",
-				"c",
-				"cpp",
-				"css",
-				"dockerfile",
-				"go",
-				"html",
-				"java",
-				"javascript",
-				"json",
-				"kotlin",
-				"lua",
-				"make",
-				"markdown",
-				"markdown_inline",
-				"perl",
-				"python",
-				"query",
-				"rust",
-				"sql",
-				"toml",
-				"tsx",
-				"typescript",
-				"vim",
-				"vimdoc",
-				"xml",
-				"yaml",
-			})
+			-- Parsers to always install (zsltg/parsers.lua). The function does nothing for
+			-- installed parsers.
+			treesitter.install(require("zsltg.parsers"))
 			-- Start tree-sitter highlighting for each file type that has a parser.
 			-- Install a missing parser first, if nvim-treesitter has it.
 			local available = {}

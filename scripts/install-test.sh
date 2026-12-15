@@ -162,6 +162,10 @@ fi
 echo "==> nvim starts without errors"
 # The first start installs the plugins from the lock file.
 "${clean[@]}" zsh -lc 'nvim --headless "+Lazy! restore" +qa' || true
+# nvim-treesitter installs the parsers in the background, and nvim quits before
+# they are ready. Wait for all of them, so that the next start has nothing to
+# download and writes no output.
+"${clean[@]}" zsh -lc 'nvim --headless "+lua local want = require([[zsltg.parsers]]); local ts = require([[nvim-treesitter]]); vim.wait(300000, function() return #vim.tbl_filter(function(l) return not vim.list_contains(ts.get_installed([[parsers]]), l) end, want) == 0 end, 500)" +qa' || true
 no_output "${clean[@]}" zsh -lc 'nvim --headless +qa'
 
 echo "Install test passed ($groups)."
