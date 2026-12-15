@@ -170,7 +170,7 @@ Each entry shows the command name, with a link to the source repository of the t
 - [herdr-reviewr](https://github.com/persiyanov/herdr-reviewr) (herdr plugin): Shows the diff of an agent in a herdr pane, and sends your line comments back to the agent. To open the pane, press `ctrl+a r`. To update it, run `herdr plugin update`.
 - [pi](https://github.com/earendil-works/pi): Runs a coding agent with read, bash, edit and write tools.
 
-Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex and pi read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
+Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity and pi read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
 
 - [ast-grep-outline](https://github.com/ast-grep/agent-skill): Shows a structural map of source files with `ast-grep outline`.
 - [caveman](https://github.com/JuliusBrussee/caveman): Makes agent replies short, but keeps the technical content.
