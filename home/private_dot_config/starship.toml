@@ -28,8 +28,3 @@ format = "[$hostname]($style) "
 [package]
 # Do not show the package version of the project.
 disabled = true
-
-[ruby]
-detect_extensions = ['rb']
-detect_files = ['Gemfile', '.ruby-version']
-detect_folders = []
