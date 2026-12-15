@@ -18,7 +18,7 @@ chezmoi asks these questions once. It keeps the answers in `~/.config/chezmoi/ch
 |---|---|
 | `name`, `email` | Git author in `~/.gitconfig`. |
 | `dev` | Installs the dev tools: linters, cargo tools, pnpm, bun, deno, gh, lazygit, act, ruff, oha. |
-| `ai` | Installs claude-code, codex, pi, herdr and herdr-reviewr. |
+| `ai` | Installs claude-code, codex, antigravity, pi, herdr and herdr-reviewr. |
 | `docker` | Installs docker-ce from the Docker apt repo on Linux, or colima and the docker CLI on macOS. |
 
 To change an answer, edit `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`.
@@ -163,6 +163,7 @@ Each entry shows the command name, with a link to the source repository of the t
 ### ai group
 
 - [caveman](https://github.com/JuliusBrussee/caveman): Wraps coding agents with context compression and token metering.
+- [agy](https://github.com/google-antigravity/antigravity-cli) (macOS: Homebrew cask `antigravity-cli`, Linux: mise `aqua:` backend): Runs the Google Antigravity coding agent in the terminal.
 - [claude](https://github.com/anthropics/claude-code) (macOS: Homebrew cask, Linux: mise): Runs the Anthropic coding agent in the terminal.
 - [codex](https://github.com/openai/codex) (macOS: Homebrew cask, Linux: npm): Runs the OpenAI coding agent in the terminal.
 - [herdr](https://github.com/herdrdev/herdr): Runs AI coding agents in a terminal multiplexer.

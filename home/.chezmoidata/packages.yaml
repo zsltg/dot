@@ -159,6 +159,7 @@ packages:
     cask_darwin:
       - claude-code
       - codex
+      - antigravity-cli
     mise:
       "npm:@earendil-works/pi-coding-agent": latest
       # caveman CLI: its Claude Code hooks run dist/native-hook-fast.js.
@@ -178,6 +179,8 @@ packages:
       # install on Linux.
       claude-code: latest
       "npm:@openai/codex": latest
+      # Homebrew has no Linux formula. The tool installs the agy command.
+      "aqua:google-antigravity/antigravity-cli": latest
 
   docker:
     brew_darwin:
