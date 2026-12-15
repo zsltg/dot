@@ -28,7 +28,7 @@ On macOS, the first run can stop and ask you to install the Xcode Command Line T
 ## What installs what
 
 - **Homebrew** installs the CLI tools on Linux and macOS. It installs their man pages and zsh completions too.
-- **mise** installs node, ruby and go, and the tools that Homebrew does not have (`cargo:`, `go:`, `npm:`, `github:`, `pipx:` backends).
+- **mise** installs node and go, and the tools that Homebrew does not have (`cargo:`, `go:`, `npm:`, `github:`, `pipx:` backends).
 - **rustup** installs Rust.
 - **antidote** loads the zsh plugins in `~/.zsh_plugins.txt`. These are some Oh My Zsh libraries and plugins, zsh-autosuggestions and zsh-syntax-highlighting.
 - **Alacritty**: a script builds the latest release on Linux and macOS, because Homebrew has no Alacritty for Linux and disabled the macOS cask. The script also installs the terminfo, man pages and completion, and on Linux the desktop entry. On macOS it copies `Alacritty.app` to `/Applications`.
@@ -102,7 +102,6 @@ Each entry shows the command name, with a link to the source repository of the t
 - [mise](https://github.com/jdx/mise): Installs runtimes and tools for each project, for example Node.js and Go.
 - [node](https://github.com/nodejs/node) (LTS): Runs JavaScript outside of a browser.
 - [nvim](https://github.com/neovim/neovim): Edits text, as a Vim fork with a focus on extensibility.
-- [ruby](https://github.com/ruby/ruby) (4.0): Runs programs in the Ruby programming language.
 - [starship](https://github.com/starship/starship): Shows a fast shell prompt with information about the current directory.
 - [tmux](https://github.com/tmux/tmux): Runs many terminal sessions in one window and keeps them after you disconnect.
 - [tree-sitter](https://github.com/tree-sitter/tree-sitter): Builds the tree-sitter parsers that Neovim uses for syntax highlighting.
@@ -150,11 +149,9 @@ Each entry shows the command name, with a link to the source repository of the t
 - [osv-scanner](https://github.com/google/osv-scanner): Finds known vulnerabilities in project dependencies with the OSV database.
 - [perl](https://github.com/Perl/perl5): Runs programs in the Perl programming language.
 - [pnpm](https://github.com/pnpm/pnpm): Installs JavaScript packages fast and with less disk space.
-- [rubocop](https://github.com/rubocop/rubocop): Lints and formats Ruby code. Neovim uses it as a language server.
 - [ruff](https://github.com/astral-sh/ruff): Lints and formats Python code, fast.
 - [semgrep](https://github.com/semgrep/semgrep): Finds bugs and security problems in code with pattern rules.
 - [shellcheck](https://github.com/koalaman/shellcheck): Finds bugs and unsafe code in shell scripts.
-- [solargraph](https://github.com/castwide/solargraph): Gives editors Ruby language features through LSP.
 - [svu](https://github.com/caarlos0/svu): Calculates the next semantic version from git tags and commits.
 - [syft](https://github.com/anchore/syft): Makes a software bill of materials (SBOM) from container images and file systems.
 - [taplo](https://github.com/tamasfe/taplo): Formats and validates TOML files.

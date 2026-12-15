@@ -71,11 +71,6 @@ packages:
       - font-sauce-code-pro-nerd-font
     mise:
       node: lts
-      # "core:ruby", not "ruby": the rendered configuration sorts the keys, and
-      # "core:" comes before "gem:". A shim runs the first tool that has the
-      # command. Thus "bundle", "erb" and "rdoc" run from Ruby, not from the
-      # copies that gem:solargraph adds.
-      "core:ruby": "4.0"
       go: latest
       "cargo:ck-search": latest
       # brew has an old fq release
@@ -138,10 +133,6 @@ packages:
     mise:
       # the Java and Kotlin language servers in Neovim need Java 21 or later
       java: temurin-21
-      # Ruby language servers for Neovim. Not from Mason: the mise Ruby is
-      # relocatable, and the gem launchers that Mason makes cannot find it.
-      "gem:rubocop": latest
-      "gem:solargraph": latest
       "cargo:cargo-machete": latest
       "cargo:mdbook-mermaid": latest
       "go:github.com/git-chglog/git-chglog/cmd/git-chglog": latest
