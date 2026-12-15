@@ -118,22 +118,6 @@ return {
 					},
 				},
 			})
-			-- Ruby. mise installs rubocop and solargraph (dev group), not Mason.
-			-- The rubocop server gives the diagnostics and formatting.
-			-- Enable them only when they are installed.
-			for _, server in ipairs({ "rubocop", "solargraph" }) do
-				if vim.fn.executable(server) == 1 then
-					vim.lsp.enable(server)
-				end
-			end
-			vim.lsp.config("solargraph", {
-				settings = {
-					solargraph = {
-						diagnostics = false,
-						formatting = false,
-					},
-				},
-			})
 			vim.lsp.config("clangd", {
 				cmd = {
 					"clangd",

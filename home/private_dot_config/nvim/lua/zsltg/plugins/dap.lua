@@ -198,52 +198,6 @@ return {
 				}
 			end
 
-			-- Use the project's debug gem and Ruby runtime through Bundler.
-			dap.adapters.ruby = function(callback, config)
-				callback({
-					type = "server",
-					host = "127.0.0.1",
-					port = "${port}",
-					executable = {
-						command = "bundle",
-						args = {
-							"exec",
-							"rdbg",
-							"--nonstop",
-							"--open",
-							"--host",
-							"127.0.0.1",
-							"--port",
-							"${port}",
-							"--command",
-							"--",
-							"bundle",
-							"exec",
-							config.command,
-							config.script,
-						},
-					},
-				})
-			end
-			dap.configurations.ruby = {
-				{
-					name = "Launch Ruby file",
-					type = "ruby",
-					request = "attach",
-					localfs = true,
-					command = "ruby",
-					script = "${file}",
-				},
-				{
-					name = "Debug RSpec file",
-					type = "ruby",
-					request = "attach",
-					localfs = true,
-					command = "rspec",
-					script = "${file}",
-				},
-			}
-
 			dap.adapters.kotlin = {
 				type = "executable",
 				command = "kotlin-debug-adapter",

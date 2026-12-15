@@ -29,7 +29,6 @@ return {
 				"perl",
 				"python",
 				"query",
-				"ruby",
 				"rust",
 				"sql",
 				"toml",

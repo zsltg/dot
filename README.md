@@ -247,7 +247,6 @@ Adapter installation does not install project dependencies or build the program.
 | Go | Delve with nvim-dap-go. Select a package, file, test, or process to debug. |
 | Python | debugpy with nvim-dap-python. The helper finds common project environments such as `.venv`, or uses the active environment. |
 | JavaScript, TypeScript | vscode-js-debug. Launch a Node file or Chromium browser, or attach to an inspector on port 9229. Configure a loader or compiled output for TypeScript that Node cannot run directly. |
-| Ruby | The project's `debug` gem through `bundle exec rdbg`. Add `gem "debug"` to the Gemfile and run `bundle install`. Select a Ruby file or RSpec file. |
 | Java | java-debug and java-test through nvim-jdtls. Wait for JDTLS to import the project before you launch a main class or debug a test. |
 | Kotlin/JVM | kotlin-debug-adapter. Build the project before you launch its main class, or attach to a JVM on port 5005. The existing Kotlin language server stays in use. |
 | Perl | perl-debug-adapter. Launch the current file with the project's Perl dependencies installed. |
