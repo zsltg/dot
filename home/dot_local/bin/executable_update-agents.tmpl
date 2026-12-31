@@ -14,6 +14,11 @@ trap 'rmdir "$lock"' EXIT
 
 "$BREW" update --quiet || echo "update-agents: brew update failed." >&2
 "$BREW" upgrade --formula herdr mistral-vibe || echo "update-agents: brew upgrade failed." >&2
+while IFS=: read -r target _; do
+  target="${target%% *}"
+  [ -n "$target" ] || continue
+  herdr integration install "$target" || echo "update-agents: herdr integration $target failed." >&2
+done < <(herdr integration status --outdated-only || true)
 {{- if eq .chezmoi.os "darwin" }}
 # --greedy: these casks update themselves, so brew skips them without it.
 "$BREW" upgrade --cask --greedy claude-code codex antigravity-cli || echo "update-agents: cask upgrade failed." >&2

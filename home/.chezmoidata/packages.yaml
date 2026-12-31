@@ -11,6 +11,8 @@
 # mise_linux_amd64: the same, Linux x86_64 only.
 # herdr_plugins: herdr plugins (GitHub OWNER/REPO), installed with
 #              "herdr plugin install".
+# herdr_integrations: herdr agent integrations, installed with
+#              "herdr integration install".
 packages:
   core:
     brew:
@@ -160,6 +162,12 @@ packages:
     herdr_plugins:
       # review pane for agent diffs, with line comments back to the agent
       - persiyanov/herdr-reviewr
+    herdr_integrations:
+      # report agent state and conversation IDs so herdr can restore sessions
+      - claude
+      - codex
+      - pi
+      - antigravity-cli
     cask_darwin:
       - claude-code
       - codex

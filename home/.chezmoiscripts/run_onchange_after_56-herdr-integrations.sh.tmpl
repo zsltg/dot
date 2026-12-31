@@ -1,0 +1,39 @@
+{{ if .ai -}}
+#!/bin/bash
+# Install the herdr agent integrations of the enabled groups (see
+# .chezmoidata/packages.yaml).
+# chezmoi runs this script again when the integration list changes.
+set -euo pipefail
+{{ template "brew-env" . }}
+eval "$("$BREW" shellenv)"
+
+integrations=(
+{{- range (includeTemplate "groups" . | trim | splitList "\n") }}
+{{-   range (index $.packages . "herdr_integrations") }}
+  {{ . | quote }}
+{{-   end }}
+{{- end }}
+)
+
+# herdr checks that each agent config directory exists before it installs
+# the integration. Create the directory on a fresh machine.
+ensure_dir() {
+  case "$1" in
+    claude) mkdir -p "$HOME/.claude" ;;
+    codex) mkdir -p "$HOME/.codex" ;;
+    pi) mkdir -p "$HOME/.pi/agent/extensions" ;;
+    antigravity-cli) mkdir -p "$HOME/.gemini/config" ;;
+  esac
+}
+
+status="$(herdr integration status)"
+# ${integrations[@]+...}: bash 3.2 on macOS stops on an empty array with "set -u".
+for target in ${integrations[@]+"${integrations[@]}"}; do
+  if grep -qE "^${target}: current " <<<"$status"; then
+    continue
+  fi
+  ensure_dir "$target"
+  echo "herdr: installing the integration $target."
+  herdr integration install "$target"
+done
+{{ end -}}
