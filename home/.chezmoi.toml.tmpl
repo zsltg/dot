@@ -19,6 +19,8 @@
 
 # Remember where the source is, also when it is not ~/.local/share/chezmoi.
 sourceDir = {{ .chezmoi.workingTree | quote }}
+# Use 0755 for directories and 0644 for files on both Linux and macOS.
+umask = 0o022
 
 [data]
     name = {{ $name | quote }}
