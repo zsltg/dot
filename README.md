@@ -162,7 +162,6 @@ Each entry shows the command name, with a link to the source repository of the t
 
 ### ai group
 
-- [caveman](https://github.com/JuliusBrussee/caveman): Wraps coding agents with context compression and token metering.
 - [agy](https://github.com/google-antigravity/antigravity-cli) (macOS: Homebrew cask `antigravity-cli`, Linux: mise `aqua:` backend): Runs the Google Antigravity coding agent in the terminal.
 - [claude](https://github.com/anthropics/claude-code) (macOS: Homebrew cask, Linux: mise): Runs the Anthropic coding agent in the terminal.
 - [codex](https://github.com/openai/codex) (macOS: Homebrew cask, Linux: npm): Runs the OpenAI coding agent in the terminal.
@@ -173,7 +172,6 @@ Each entry shows the command name, with a link to the source repository of the t
 Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity and pi read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
 
 - [ast-grep-outline](https://github.com/ast-grep/agent-skill): Shows a structural map of source files with `ast-grep outline`.
-- [caveman](https://github.com/JuliusBrussee/caveman): Makes agent replies short, but keeps the technical content.
 - [impeccable](https://github.com/pbakaus/impeccable): Teaches design craft, with commands that audit, critique and polish interfaces.
 - [last30days](https://github.com/mvanhorn/last30days-skill): Finds what people said about a topic in the last 30 days, on Reddit, X, YouTube, Hacker News and other sites.
 - [lightpanda](https://github.com/lightpanda-io/agent-skill): Uses the Lightpanda headless browser through MCP, CLI fetch or CDP, in place of Chrome.
