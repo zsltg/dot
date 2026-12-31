@@ -99,6 +99,18 @@ lint_repo_scripts() {
   (cd "$repo" && git ls-files -z scripts .githooks | xargs -0 shellcheck -S warning)
 }
 
+scan_files() {
+  local entries=() entry
+  # Skip .git: the previous step scans the git history, and betterleaks 2
+  # otherwise scans unreachable loose objects under .git/objects.
+  for entry in "$repo"/* "$repo"/.[!.]* "$repo"/..?*; do
+    [ -e "$entry" ] || continue
+    [ "$(basename "$entry")" = ".git" ] && continue
+    entries+=("$entry")
+  done
+  "$repo/scripts/betterleaks.sh" dir "${entries[@]}"
+}
+
 step "render templates" render_all
 step "lint rendered scripts" lint_scripts
 step "lint rendered zsh files" lint_zsh
@@ -106,7 +118,7 @@ step "lint repo scripts" lint_repo_scripts
 step "actionlint" bash -c 'cd "$1" && actionlint' _ "$repo"
 step "zizmor" zizmor --no-progress "$repo/.github"
 step "secrets in the git history" "$repo/scripts/betterleaks.sh" git "$repo"
-step "secrets in the files" "$repo/scripts/betterleaks.sh" dir "$repo"
+step "secrets in the files" scan_files
 
 if ((${#failed[@]})); then
   printf 'FAILED: %s\n' "${failed[@]}" >&2

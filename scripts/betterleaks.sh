@@ -14,8 +14,22 @@ if ! command -v betterleaks >/dev/null 2>&1; then
 fi
 
 export BETTERLEAKS_VALIDATE=false BETTERLEAKS_ANALYZE=false
+cmd="$1"
+shift
 case "$(betterleaks version)" in
-  1.* | v1.*) off=(--validation=false) ;;
-  *) off=(--validate=false --analyze=false) ;;
+  1.* | v1.*)
+    off=(--validation=false)
+    ;;
+  *)
+    off=(--validate=false --analyze=false)
+    # betterleaks 2 replaced "dir" with "filesystem" and removed "git --staged".
+    if [ "$cmd" = "dir" ]; then
+      cmd="filesystem"
+    elif [ "$cmd" = "git" ] && [ "${1:-}" = "--staged" ]; then
+      shift
+      git diff --cached | betterleaks stdin "$@" --redact --no-banner "${off[@]}"
+      exit
+    fi
+    ;;
 esac
-exec betterleaks "$@" --redact --no-banner "${off[@]}"
+exec betterleaks "$cmd" "$@" --redact --no-banner "${off[@]}"
