@@ -18,7 +18,7 @@ chezmoi asks these questions once. It keeps the answers in `~/.config/chezmoi/ch
 |---|---|
 | `name`, `email` | Git author in `~/.gitconfig`. |
 | `dev` | Installs the dev tools: linters, cargo tools, pnpm, bun, deno, gh, lazygit, act, ruff, oha. |
-| `ai` | Installs claude-code, codex, antigravity, pi, herdr and herdr-reviewr. |
+| `ai` | Installs claude-code, codex, antigravity, pi, vibe, herdr and herdr-reviewr. |
 | `docker` | Installs docker-ce from the Docker apt repo on Linux, or colima and the docker CLI on macOS. |
 
 To change an answer, edit `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`.
@@ -169,8 +169,9 @@ Each entry shows the command name, with a link to the source repository of the t
 - [herdr](https://github.com/herdrdev/herdr): Runs AI coding agents in a terminal multiplexer.
 - [herdr-reviewr](https://github.com/persiyanov/herdr-reviewr) (herdr plugin): Shows the diff of an agent in a herdr pane, and sends your line comments back to the agent. To open the pane, press `ctrl+a r`. To update it, run `herdr plugin update`.
 - [pi](https://github.com/earendil-works/pi): Runs a coding agent with read, bash, edit and write tools.
+- [vibe](https://github.com/mistralai/mistral-vibe): Runs the Mistral coding agent in the terminal.
 
-Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity and pi read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
+Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity, pi and Vibe read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
 
 - [ast-grep-outline](https://github.com/ast-grep/agent-skill): Shows a structural map of source files with `ast-grep outline`.
 - [impeccable](https://github.com/pbakaus/impeccable): Teaches design craft, with commands that audit, critique and polish interfaces.

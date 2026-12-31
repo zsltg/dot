@@ -154,6 +154,7 @@ packages:
   ai:
     brew:
       - herdr
+      - mistral-vibe
     herdr_plugins:
       # review pane for agent diffs, with line comments back to the agent
       - persiyanov/herdr-reviewr
