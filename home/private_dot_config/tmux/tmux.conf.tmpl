@@ -5,6 +5,10 @@ set -g repeat-time 0
 # keys. herdr then sends kitty key events, also key release events, and typed
 # text becomes garbled (for example "h4;1:3u" for "h"). Keep it off.
 set -g extended-keys off
+# Alacritty sends Ctrl+Tab and Ctrl+Shift+Tab as CSI u codes. With extended keys
+# off, tmux would pass a plain Tab to herdr, so send the codes on unchanged.
+bind-key -n C-Tab send-keys -l "\033[9;5u"
+bind-key -n C-BTab send-keys -l "\033[9;6u"
 set -ag terminal-overrides ",*:RGB"
 # Do not send bells to the outer terminal. Alacritty marks its window urgent
 # on each bell, and [bell] duration = 0 does not stop this. On Windows, the

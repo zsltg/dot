@@ -12,6 +12,11 @@ status_indicators = "symbols"
 show_agent_labels_on_pane_borders = false
 [keys]
 prefix = "ctrl+a"
+next_workspace = "shift+f10"
+previous_workspace = "shift+f9"
+# The prefix bindings stay as a second way, because not every terminal sends ctrl+tab.
+next_tab = ["prefix+n", "ctrl+tab"]
+previous_tab = ["prefix+p", "ctrl+shift+tab"]
 
 [[keys.command]]
 key = "prefix+r"
