@@ -1,0 +1,10 @@
+[Unit]
+Description=Update the agent harnesses each hour
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

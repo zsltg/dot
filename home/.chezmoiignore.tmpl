@@ -1,3 +1,6 @@
+{{- if ne .chezmoi.os "darwin" }}
+Library
+{{- end }}
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd
 .config/environment.d
@@ -18,4 +21,7 @@
 .gemini
 .pi
 .vibe
+.local/bin/update-agents
+.config/systemd/user/update-agents.*
+Library/LaunchAgents/com.dot.update-agents.plist
 {{- end }}

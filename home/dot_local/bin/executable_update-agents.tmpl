@@ -1,0 +1,23 @@
+#!/bin/bash
+# Update the agent harnesses to their latest versions. A timer runs this
+# script each hour (see the update-agents unit files).
+set -euo pipefail
+{{ template "brew-env" . }}
+eval "$("$BREW" shellenv)"
+export PATH="$HOME/.local/share/mise/shims:$PATH"
+export MISE_QUIET=1
+
+# Do not start a second run while one is active.
+lock=${TMPDIR:-/tmp}/update-agents-$(id -u).lock
+mkdir "$lock" 2>/dev/null || exit 0
+trap 'rmdir "$lock"' EXIT
+
+"$BREW" update --quiet || echo "update-agents: brew update failed." >&2
+"$BREW" upgrade --formula herdr mistral-vibe || echo "update-agents: brew upgrade failed." >&2
+{{- if eq .chezmoi.os "darwin" }}
+# --greedy: these casks update themselves, so brew skips them without it.
+"$BREW" upgrade --cask --greedy claude-code codex antigravity-cli || echo "update-agents: cask upgrade failed." >&2
+mise upgrade --yes "npm:@earendil-works/pi-coding-agent" || echo "update-agents: mise upgrade failed." >&2
+{{- else }}
+mise upgrade --yes claude-code "npm:@openai/codex" "aqua:google-antigravity/antigravity-cli" "npm:@earendil-works/pi-coding-agent" || echo "update-agents: mise upgrade failed." >&2
+{{- end }}

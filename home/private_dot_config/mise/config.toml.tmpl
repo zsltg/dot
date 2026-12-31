@@ -15,4 +15,14 @@
 {{-     end }}
 {{-   end }}
 {{- end }}
-{{ dict "tools" $tools | toToml }}
+{{- /* The agent harnesses must update at once. Leave them out of the default 24 h minimum_release_age of mise. */}}
+{{- $excludes := list }}
+{{- if .ai }}
+{{-   $ai := index .packages "ai" }}
+{{-   range $keys }}
+{{-     range $tool, $_ := (index $ai .) }}
+{{-       $excludes = append $excludes $tool }}
+{{-     end }}
+{{-   end }}
+{{- end }}
+{{ dict "tools" $tools "settings" (dict "minimum_release_age_excludes" ($excludes | sortAlpha)) | toToml }}

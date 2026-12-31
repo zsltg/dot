@@ -173,6 +173,8 @@ Each entry shows the command name, with a link to the source repository of the t
 - [treehouse](https://github.com/kunchenguid/treehouse): Keeps a pool of clean git worktrees. firstmate gives one worktree to each agent.
 - [vibe](https://github.com/mistralai/mistral-vibe): Runs the Mistral coding agent in the terminal.
 
+With the ai group, `~/.local/bin/update-agents` updates claude, codex, agy, pi, herdr and vibe each hour. A systemd user timer (Linux) or a launchd agent (macOS) runs it. To update at once, run `update-agents`.
+
 Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity, pi and Vibe read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
 
 - [ast-grep-outline](https://github.com/ast-grep/agent-skill): Shows a structural map of source files with `ast-grep outline`.
