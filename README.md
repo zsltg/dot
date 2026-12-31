@@ -133,6 +133,7 @@ Each entry shows the command name, with a link to the source repository of the t
 - [gh](https://github.com/cli/cli): Works with GitHub pull requests, issues and repositories from the terminal.
 - [git-chglog](https://github.com/git-chglog/git-chglog): Makes a CHANGELOG from git tags and commits.
 - [git-filter-repo](https://github.com/newren/git-filter-repo): Rewrites the history of a git repository.
+- [git-lfs](https://github.com/git-lfs/git-lfs): Keeps large files outside the git repository and puts small pointer files in their place.
 - [gofumpt](https://github.com/mvdan/gofumpt): Formats Go code with stricter rules than `gofmt`.
 - [goimports](https://github.com/golang/tools): Formats Go code and adds or removes import lines.
 - [golangci-lint](https://github.com/golangci/golangci-lint): Runs many Go linters with one command.

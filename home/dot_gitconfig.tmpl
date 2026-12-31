@@ -27,4 +27,11 @@
 [credential "https://gist.github.com"]
 	helper =
 	helper = !gh auth git-credential
+# These are the lines that "git lfs install" writes. chezmoi owns this
+# file. Thus, do not run "git lfs install" without "--local".
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
 {{- end }}

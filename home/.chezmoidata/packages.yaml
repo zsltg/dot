@@ -104,6 +104,7 @@ packages:
       - syft
       - semgrep
       - git-filter-repo
+      - git-lfs
       - ccache
       - cargo-deny
       - cargo-llvm-cov
