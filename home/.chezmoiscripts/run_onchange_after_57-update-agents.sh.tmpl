@@ -1,5 +1,6 @@
 #!/bin/bash
 # Start the hourly update of the agent harnesses (ai group only).
+# Stop it when the ai group is off.
 # unit hash: {{ includeTemplate "private_dot_config/systemd/user/update-agents.timer" . | sha256sum }}
 set -euo pipefail
 {{ if .ai -}}
@@ -14,5 +15,13 @@ plist="$HOME/Library/LaunchAgents/com.dot.update-agents.plist"
 launchctl bootout "gui/$(id -u)/com.dot.update-agents" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$plist" ||
   echo "update-agents: launchctl failed. Load the agent later." >&2
+{{- end }}
+{{ else -}}
+{{ if eq .chezmoi.os "linux" -}}
+if systemctl --user daemon-reload 2>/dev/null; then
+  systemctl --user disable --now update-agents.timer 2>/dev/null || true
+fi
+{{- else -}}
+launchctl bootout "gui/$(id -u)/com.dot.update-agents" 2>/dev/null || true
 {{- end }}
 {{ end -}}
