@@ -178,11 +178,7 @@ With the ai group, `~/.local/bin/update-agents` updates claude, codex, agy, pi, 
 Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity, pi and Vibe read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
 
 - [ast-grep-outline](https://github.com/ast-grep/agent-skill): Shows a structural map of source files with `ast-grep outline`.
-- [impeccable](https://github.com/pbakaus/impeccable): Teaches design craft, with commands that audit, critique and polish interfaces.
-- [last30days](https://github.com/mvanhorn/last30days-skill): Finds what people said about a topic in the last 30 days, on Reddit, X, YouTube, Hacker News and other sites.
 - [lightpanda](https://github.com/lightpanda-io/agent-skill): Uses the Lightpanda headless browser through MCP, CLI fetch or CDP, in place of Chrome.
-- [logo-design](https://github.com/kaankiziltug/logo-design-skill): Designs logos and brand marks, from the brief to the SVG files and the brand guidelines.
-- [security-audit](https://github.com/cloudflare/security-audit-skill): Finds security problems in a codebase and gives the evidence and the fix.
 - [simple-english](https://github.com/AminBlg/SimpleEnglish): Writes technical text with the rules of ASD-STE100 Simplified Technical English.
 
 chezmoi clones [firstmate](https://github.com/kunchenguid/firstmate) to `~/firstmate` one time. firstmate is an agent distro: you talk to one agent, and that agent runs a crew of agents, each in its own worktree. To start it with Claude Code, run `fm` from any directory. `fm` sets herdr as the backend, so each worker opens as a herdr tab. To see the workers when you start `fm` outside herdr, run `herdr`. To use pi, run `pi` in `~/firstmate`. When pi starts the first time, it asks if you trust the project. Approve it, or pi does not load the firstmate extensions. chezmoi does not update the clone. To update it, use `/updatefirstmate` in the agent.
