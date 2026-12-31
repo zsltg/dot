@@ -27,7 +27,7 @@ case "$(betterleaks version)" in
       cmd="filesystem"
     elif [ "$cmd" = "git" ] && [ "${1:-}" = "--staged" ]; then
       shift
-      git diff --cached | betterleaks stdin "$@" --redact --no-banner "${off[@]}"
+      git diff --cached | betterleaks stdin --git-diff "$@" --redact --no-banner "${off[@]}"
       exit
     fi
     ;;

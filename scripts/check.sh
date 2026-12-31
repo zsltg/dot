@@ -100,6 +100,12 @@ lint_repo_scripts() {
 }
 
 scan_files() {
+  case "$(betterleaks version 2>/dev/null || true)" in
+    1.* | v1.*)
+      "$repo/scripts/betterleaks.sh" dir "$repo"
+      return
+      ;;
+  esac
   local entries=() entry
   # Skip .git: the previous step scans the git history, and betterleaks 2
   # otherwise scans unreachable loose objects under .git/objects.
