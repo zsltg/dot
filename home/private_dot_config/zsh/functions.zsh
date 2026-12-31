@@ -18,3 +18,10 @@ cargo-whereis() {
     find ~/.cargo/git/checkouts -maxdepth 3 -type d -name "$crate*" -print
   fi
 }
+
+# Start firstmate with Claude Code from any directory. Firstmate opens each
+# worker as a herdr tab. If you start fm outside herdr, run `herdr` to see
+# the workers. The subshell keeps the directory of your shell.
+if [[ -d $HOME/firstmate ]] && (( $+commands[claude] && $+commands[herdr] )); then
+  fm() { (cd "$HOME/firstmate" && FM_BACKEND=herdr claude "$@") }
+fi

@@ -35,4 +35,11 @@
     refreshPeriod = "168h"
     stripComponents = 1
     include = ["*/SKILL.md", "*/scripts/**"]
+
+# firstmate: an agent distro. The clone is the install. chezmoi clones it
+# once and does not pull, because firstmate updates itself with
+# /updatefirstmate and keeps its private state in the clone.
+["firstmate"]
+    type = "git-repo"
+    url = "https://github.com/kunchenguid/firstmate.git"
 {{- end }}

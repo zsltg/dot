@@ -18,7 +18,7 @@ chezmoi asks these questions once. It keeps the answers in `~/.config/chezmoi/ch
 |---|---|
 | `name`, `email` | Git author in `~/.gitconfig`. |
 | `dev` | Installs the dev tools: linters, cargo tools, pnpm, bun, deno, gh, lazygit, act, ruff, oha. |
-| `ai` | Installs claude-code, codex, antigravity, pi, vibe, herdr and herdr-reviewr. |
+| `ai` | Installs claude-code, codex, antigravity, pi, vibe, herdr, herdr-reviewr, treehouse and firstmate. |
 | `docker` | Installs docker-ce from the Docker apt repo on Linux, or colima and the docker CLI on macOS. |
 
 To change an answer, edit `~/.config/chezmoi/chezmoi.toml` and run `chezmoi apply`.
@@ -169,6 +169,8 @@ Each entry shows the command name, with a link to the source repository of the t
 - [herdr](https://github.com/herdrdev/herdr): Runs AI coding agents in a terminal multiplexer.
 - [herdr-reviewr](https://github.com/persiyanov/herdr-reviewr) (herdr plugin): Shows the diff of an agent in a herdr pane, and sends your line comments back to the agent. To open the pane, press `ctrl+a r`. To update it, run `herdr plugin update`.
 - [pi](https://github.com/earendil-works/pi): Runs a coding agent with read, bash, edit and write tools.
+- [tasks-axi](https://github.com/kunchenguid/tasks-axi) (mise, npm): Manages tasks and backlogs for agents, with token-efficient output.
+- [treehouse](https://github.com/kunchenguid/treehouse): Keeps a pool of clean git worktrees. firstmate gives one worktree to each agent.
 - [vibe](https://github.com/mistralai/mistral-vibe): Runs the Mistral coding agent in the terminal.
 
 Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this folder. Claude Code, Codex, Antigravity, pi and Vibe read the global instructions in `~/.agents/AGENTS.md`. chezmoi gets each skill from the default branch of its repo and refreshes it each week (`home/.chezmoiexternal.toml.tmpl`):
@@ -180,6 +182,8 @@ Agent skills go to `~/.agents/skills`. `~/.claude/skills` is a symlink to this f
 - [logo-design](https://github.com/kaankiziltug/logo-design-skill): Designs logos and brand marks, from the brief to the SVG files and the brand guidelines.
 - [security-audit](https://github.com/cloudflare/security-audit-skill): Finds security problems in a codebase and gives the evidence and the fix.
 - [simple-english](https://github.com/AminBlg/SimpleEnglish): Writes technical text with the rules of ASD-STE100 Simplified Technical English.
+
+chezmoi clones [firstmate](https://github.com/kunchenguid/firstmate) to `~/firstmate` one time. firstmate is an agent distro: you talk to one agent, and that agent runs a crew of agents, each in its own worktree. To start it with Claude Code, run `fm` from any directory. `fm` sets herdr as the backend, so each worker opens as a herdr tab. To see the workers when you start `fm` outside herdr, run `herdr`. To use pi, run `pi` in `~/firstmate`. When pi starts the first time, it asks if you trust the project. Approve it, or pi does not load the firstmate extensions. chezmoi does not update the clone. To update it, use `/updatefirstmate` in the agent.
 
 With the ai and dev groups, an install script also adds the Lightpanda MCP server (`lightpanda mcp`) to Claude Code, Codex and pi. The agents keep their MCP servers in files that also hold app state, so the repo does not keep these files.
 

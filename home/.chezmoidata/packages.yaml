@@ -155,6 +155,8 @@ packages:
     brew:
       - herdr
       - mistral-vibe
+      # git worktree pool for the firstmate crew
+      - treehouse
     herdr_plugins:
       # review pane for agent diffs, with line comments back to the agent
       - persiyanov/herdr-reviewr
@@ -164,6 +166,8 @@ packages:
       - antigravity-cli
     mise:
       "npm:@earendil-works/pi-coding-agent": latest
+      # task and backlog CLI for agents. Homebrew has no formula.
+      "npm:tasks-axi": latest
     mise_linux:
       # macOS gets claude-code and codex from the casks. Casks do not
       # install on Linux.
